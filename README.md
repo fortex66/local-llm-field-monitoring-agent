@@ -52,13 +52,13 @@ flowchart LR
 
 위 구조에서 역할은 다음과 같습니다.
 
-| 구성 요소 | 역할 |
-|---|---|
-| 사용자 | CLI 또는 음성으로 자연어 명령 입력 |
-| Python AI Agent | 사용자 입력을 Ollama에 전달하고 Tool Call 결과를 LabVIEW로 전송 |
-| Ollama Local LLM | 자연어 명령을 `update_worker` Tool Call로 변환 |
-| LabVIEW MCP Server | Python으로부터 JSON-RPC 요청을 수신하고 LabVIEW 내부 기능 실행 |
-| LabVIEW Monitoring VI | 작업자 정보 데이터 갱신 및 화면 반영 |
+| 구성 요소             | 역할                                                            |
+| --------------------- | --------------------------------------------------------------- |
+| 사용자                | CLI 또는 음성으로 자연어 명령 입력                              |
+| Python AI Agent       | 사용자 입력을 Ollama에 전달하고 Tool Call 결과를 LabVIEW로 전송 |
+| Ollama Local LLM      | 자연어 명령을 `update_worker` Tool Call로 변환                  |
+| LabVIEW MCP Server    | Python으로부터 JSON-RPC 요청을 수신하고 LabVIEW 내부 기능 실행  |
+| LabVIEW Monitoring VI | 작업자 정보 데이터 갱신 및 화면 반영                            |
 
 ---
 
@@ -133,15 +133,15 @@ LabVIEW 모니터링 시스템 데이터 갱신
 
 ## 6. 사용 기술
 
-| 구분 | 내용 |
-|---|---|
-| Language | Python 3.10+ |
-| Local LLM | Ollama |
-| Agent Pattern | Tool Calling |
-| LabVIEW Side | LabVIEW MCP Server, TCP Listener, JSON-RPC Tool Dispatch |
-| Protocol | JSON-RPC, HTTP over TCP Socket |
-| Interface | CLI, optional voice input |
-| Optional Voice | `sounddevice`, `SpeechRecognition` |
+| 구분           | 내용                                                     |
+| -------------- | -------------------------------------------------------- |
+| Language       | Python 3.10+                                             |
+| Local LLM      | Ollama                                                   |
+| Agent Pattern  | Tool Calling                                             |
+| LabVIEW Side   | LabVIEW MCP Server, TCP Listener, JSON-RPC Tool Dispatch |
+| Protocol       | JSON-RPC, HTTP over TCP Socket                           |
+| Interface      | CLI, optional voice input                                |
+| Optional Voice | `sounddevice`, `SpeechRecognition`                       |
 
 ---
 
@@ -205,16 +205,16 @@ python -m pip install -e .[voice]
 
 기본값은 로컬 샘플 실행 기준으로 들어 있습니다.
 
-| 환경변수 | 기본값 | 설명 |
-|---|---|---|
-| `OLLAMA_URL` | `http://127.0.0.1:11434/api/chat` | Ollama Chat API 주소 |
-| `OLLAMA_MODEL` | `qwen3.6:latest` | 사용할 로컬 LLM 모델명 |
-| `LABVIEW_MCP_HOST` | `127.0.0.1` | LabVIEW MCP Server Host |
-| `LABVIEW_MCP_PORT` | `3000` | LabVIEW MCP Server Port |
-| `LABVIEW_MCP_PATH` | `/mcp/server` | LabVIEW MCP Server HTTP Path |
-| `REQUEST_TIMEOUT_SEC` | `120` | Ollama 요청 타임아웃 |
-| `SOCKET_TIMEOUT_SEC` | `10` | LabVIEW TCP Socket 타임아웃 |
-| `SHOW_DEBUG_LOG` | `false` | Debug 로그 표시 여부 |
+| 환경변수              | 기본값                            | 설명                         |
+| --------------------- | --------------------------------- | ---------------------------- |
+| `OLLAMA_URL`          | `http://127.0.0.1:11434/api/chat` | Ollama Chat API 주소         |
+| `OLLAMA_MODEL`        | `qwen3.6:latest`                  | 사용할 로컬 LLM 모델명       |
+| `LABVIEW_MCP_HOST`    | `127.0.0.1`                       | LabVIEW MCP Server Host      |
+| `LABVIEW_MCP_PORT`    | `3000`                            | LabVIEW MCP Server Port      |
+| `LABVIEW_MCP_PATH`    | `/mcp/server`                     | LabVIEW MCP Server HTTP Path |
+| `REQUEST_TIMEOUT_SEC` | `120`                             | Ollama 요청 타임아웃         |
+| `SOCKET_TIMEOUT_SEC`  | `10`                              | LabVIEW TCP Socket 타임아웃  |
+| `SHOW_DEBUG_LOG`      | `false`                           | Debug 로그 표시 여부         |
 
 Windows PowerShell 예시:
 
@@ -361,11 +361,11 @@ update_worker
 
 ### Arguments
 
-| 이름 | 타입 | 설명 | 예시 |
-|---|---|---|---|
-| `name` | string | 작업자 이름 | `작업자A` |
+| 이름    | 타입   | 설명        | 예시                         |
+| ------- | ------ | ----------- | ---------------------------- |
+| `name`  | string | 작업자 이름 | `작업자A`                    |
 | `field` | string | 수정할 필드 | `status`, `location`, `task` |
-| `value` | string | 변경할 값 | `휴가`, `현장B`, `점검` |
+| `value` | string | 변경할 값   | `휴가`, `현장B`, `점검`      |
 
 LabVIEW에서는 이 값을 받아 내부 데이터 구조에 매핑하면 됩니다.
 
@@ -381,79 +381,19 @@ field = task     → 작업자 업무/작업내용 필드 수정
 
 이 저장소는 공개 포트폴리오 업로드를 위해 다음 항목을 제거하거나 샘플 값으로 바꿨습니다.
 
-| 항목 | 공개용 처리 |
-|---|---|
-| 제작자 실명 | `Anonymous` 처리 |
-| 작업자 실명 | `작업자A`, `작업자B`, `작업자C` 등으로 치환 |
-| 실제 현장/공장명 | `현장A`, `현장B`, `사무실` 등으로 치환 |
-| 내부 포트/경로 | 샘플 값과 환경변수 기반 설정으로 분리 |
-| 내부 프로젝트 설명 | 범용적인 Field Monitoring 표현으로 수정 |
-| LabVIEW 원본 VI/CTL/프로젝트 파일 | 저장소에서 제외 |
-| 로그/캡처/엑셀/녹음 파일 | 저장소에서 제외 |
+| 항목                              | 공개용 처리                                 |
+| --------------------------------- | ------------------------------------------- |
+| 제작자 실명                       | `Anonymous` 처리                            |
+| 작업자 실명                       | `작업자A`, `작업자B`, `작업자C` 등으로 치환 |
+| 실제 현장/공장명                  | `현장A`, `현장B`, `사무실` 등으로 치환      |
+| 내부 포트/경로                    | 샘플 값과 환경변수 기반 설정으로 분리       |
+| 내부 프로젝트 설명                | 범용적인 Field Monitoring 표현으로 수정     |
+| LabVIEW 원본 VI/CTL/프로젝트 파일 | 저장소에서 제외                             |
+| 로그/캡처/엑셀/녹음 파일          | 저장소에서 제외                             |
 
 ---
 
-## 15. GitHub 업로드 방법
-
-공개용 폴더에서 새 repository를 시작하는 것을 권장합니다.
-
-```bash
-git init -b main
-git add .
-git commit -m "Add public local LLM LabVIEW MCP agent sample"
-```
-
-GitHub에서 빈 저장소를 만든 뒤:
-
-```bash
-git remote add origin <YOUR_REMOTE_URL>
-git push -u origin main
-```
-
-GitHub CLI를 사용할 경우:
-
-```bash
-gh repo create local-llm-field-monitoring-agent --public --source=. --push
-```
-
----
-
-## 16. 공개 전 체크리스트
-
-업로드 전 아래 항목을 반드시 확인하세요.
-
-- [ ] 실제 작업자 이름이 남아 있지 않은가?
-- [ ] 실제 조직명, 회사명, 고객사명, 공장명, 라인명이 남아 있지 않은가?
-- [ ] 실제 내부 IP, 포트, 엔드포인트가 하드코딩되어 있지 않은가?
-- [ ] `.env`, 로그 파일, 캡처 이미지, 엑셀 원본, 녹음 파일이 포함되어 있지 않은가?
-- [ ] LabVIEW 원본 VI, CTL, 프로젝트 파일이 포함되어 있지 않은가?
-- [ ] README가 내부 업무가 아니라 기술 구조 중심으로 설명되어 있는가?
-
-검색 예시:
-
-```bash
-grep -R -n -E "실제이름|회사명|고객사명|공장명|내부IP|password|token|secret|api_key" .
-```
-
-Windows PowerShell:
-
-```powershell
-Select-String -Path .\* -Pattern "실제이름|회사명|고객사명|공장명|내부IP|password|token|secret|api_key" -Recurse
-```
-
----
-
-## 17. 포트폴리오 설명 예시
-
-> 로컬 LLM 기반 자연어 명령을 구조화된 Tool Call로 변환하고, Python Agent를 통해 LabVIEW에 구성한 MCP Server로 JSON-RPC 요청을 전달하여 작업자 상태/위치/업무 정보를 갱신하는 AI Agent 샘플입니다. Ollama Tool Calling, JSON-RPC, TCP 기반 HTTP 요청 구성, LabVIEW MCP Server 연동, CLI/음성 입력을 실험했습니다.
-
-더 짧게 표현하면 다음과 같습니다.
-
-> 제조 현장 모니터링 시스템에 로컬 LLM 기반 자연어 제어를 적용하기 위해, Ollama Tool Calling과 LabVIEW MCP Server를 연결하는 Python AI Agent를 구현했습니다.
-
----
-
-## 18. 주의사항
+## 15. 주의사항
 
 이 프로젝트는 공개용 샘플입니다. 실제 현장 데이터, 작업자 개인정보, 사내 네트워크 정보, 운영 시스템 파일은 포함하지 마세요.
 
