@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-llm-field-monitoring-agent"
+version = "1.0.0"
+description = "Public sample of a local LLM tool-calling agent for field monitoring systems."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Anonymous" }
+]
+dependencies = [
+  "colorama>=0.4.6; platform_system == 'Windows'"
+]
+
+[project.optional-dependencies]
+voice = [
+  "sounddevice>=0.4.6",
+  "SpeechRecognition>=3.10.0"
+]
+
+[project.scripts]
+field-monitoring-agent = "field_monitoring_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
