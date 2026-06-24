@@ -1,6 +1,6 @@
 # Local LLM Field Monitoring AI Agent
 
-로컬 LLM(Ollama)이 한국어 자연어 명령을 구조화된 Tool Call로 변환하고, Python Agent가 **LabVIEW에 구성된 MCP Server**로 JSON-RPC 요청을 전달하는 공개용 샘플 프로젝트입니다.
+로컬 LLM(Ollama)이 한국어 자연어 명령을 구조화된 Tool Call로 변환하고, Python Agent가 **LabVIEW에 구성된 MCP Server**로 JSON-RPC 요청을 전달하는 프로젝트입니다.
 
 이 프로젝트는 제조/현장 모니터링 시스템에 **자연어 기반 AI 제어 인터페이스**를 붙이는 구조를 실험하기 위해 만들었습니다. 공개 저장소 업로드를 전제로 정리했으며, 실제 작업자 이름, 조직명, 현장명, 사내 포트/경로, 내부 시스템 정보는 모두 샘플 값으로 치환했습니다.
 
